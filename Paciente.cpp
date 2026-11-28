@@ -1,5 +1,14 @@
 #include "Paciente.hpp"
 
+Paciente::Paciente() {
+    this->id = 0;
+    this->nome = "";
+    this->idade = 0;
+    this->queixa = "";
+    this->prioridade = 5;
+    this->chegada = 0;
+}
+
 Paciente::Paciente(int id, string nome, int idade, string queixa, int prioridade, int chegada) {
 
     this->id = id;
