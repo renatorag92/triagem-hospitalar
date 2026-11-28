@@ -2,6 +2,8 @@
 #define REGISTRO_ATENDIMENTO
 #include "Paciente.hpp"
 
+using namespace std;
+
 class RegistroAtendimento {
 private:
     Paciente paciente;

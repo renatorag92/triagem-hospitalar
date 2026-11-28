@@ -3,6 +3,8 @@
 #include "RegistroAtendimento.hpp"
 #include <vector>
 
+using namespace std;
+
 class FilaAtendidos {
 private:
     struct NoAtendimento{

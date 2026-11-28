@@ -1,9 +1,7 @@
 #ifndef HEAP_TRIAGEM
 #define HEAP_TRIAGEM
-
-#include "Paciente.hpp"
-
 #include <vector>
+#include "Paciente.hpp"
 
 using namespace std;
 
