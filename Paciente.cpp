@@ -76,7 +76,7 @@ bool Paciente::temPrecedenciaSobre(const Paciente &outro) const {
         return prioridade < outro.prioridade;
     }
     if (this->chegada != outro.chegada) {
-        chegada < outro.chegada;
+        return this->chegada < outro.chegada;
     }
     return this->id < outro.id;
 }

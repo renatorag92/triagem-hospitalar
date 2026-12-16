@@ -27,7 +27,7 @@ public:
     vector<Paciente> listarTodos() const;
     void limpar();
 
-~ListaDesistentes();
+    ~ListaDesistentes();
 
 };
 
