@@ -17,6 +17,11 @@ void HeapTriagem::trocar(int i, int j) {
     Paciente temp  = this->dados[i];
     this->dados[i] = this->dados[j];
     this->dados[j] = temp;
+
+    int idI = this->dados[i].getId();
+    int idJ = this->dados[j].getId();
+    this->posicao[idI] = i;
+    this->posicao[idJ] = j;
 }
 
 void HeapTriagem::subir(int i) {
@@ -37,19 +42,19 @@ void HeapTriagem::descer(int i) {
     int total = this->getTamanho();
 
     while (true) {
-        int esquerdo = 2 * 1 + 1;
-        int direito = 2 * 1 + 2;
-        int melhor = i;
+        int esquerdo = 2 * i + 1;
+        int direito = 2 * i + 2;
+        int menor = i;
 
-        if (esquerdo < total && this->dados[esquerdo].temPrecedenciaSobre(this->dados[melhor])) {
-            melhor = esquerdo;
+        if (esquerdo < total && this->dados[esquerdo].temPrecedenciaSobre(this->dados[menor])) {
+            menor = esquerdo;
         }
-        if (direito < total && this->dados[direito].temPrecedenciaSobre(dados[melhor])) {
-            melhor = direito;
+        if (direito < total && this->dados[direito].temPrecedenciaSobre(dados[menor])) {
+            menor = direito;
         }
-        if (melhor != i) {
-            trocar(i, melhor);
-            i = melhor;
+        if (menor != i) {
+            trocar(i, menor);
+            i = menor;
         }
         else {
             break;
@@ -89,23 +94,22 @@ bool HeapTriagem::inserir(const Paciente& paciente) {
     return true;
 }
 
-// ATENÇÃO, PRECISO ENTENDER A PARTIR DAQUI!
 Paciente HeapTriagem::consultarProximo() const {
-    if (estaVazio) {
+    if (estaVazio()) {
         return Paciente(0, "", 0, "", 5, 0);
     }
     return this->dados[0];
 }
 
 Paciente HeapTriagem::buscarPorId(int id) const {
-    if (!contem) {
+    if (!contem(id)) {
         return Paciente(0, "", 0, "", 5, 0);
     }
     return this->dados[this->posicao[id]];
 }
 
 Paciente HeapTriagem::removerPorId(int id) {
-     if (!contem) {
+     if (!contem(id)) {
         return Paciente(0, "", 0, "", 5, 0);
     }
     int i = this->posicao[id];
@@ -131,14 +135,31 @@ Paciente HeapTriagem::removerPorId(int id) {
 }
 
 Paciente HeapTriagem::removerTopo() {
-    if (estaVazio) {
+    if (estaVazio()) {
         return Paciente(0, "", 0, "", 5, 0);
     }
-    return removerPorId(this->dados[0].getId());
+
+    Paciente topo = this->dados[0];
+    this->posicao[topo.getId()] = -1;
+
+    int ultimoIndice = (int)this->dados.size() - 1;
+
+    if (ultimoIndice > 0) {
+        this->dados[0] = this->dados[ultimoIndice];
+        this->posicao[this->dados[0].getId()] = 0;
+    }
+
+    this->dados.pop_back();
+
+    if (!estaVazio()) {
+        descer(0);
+    }
+
+    return topo;
 }
 
 bool HeapTriagem::reclassificar(int id, int novaPrioridade) {
-     if (!contem) {
+     if (!contem(id)) {
         return false;
     }
     int i = this->posicao[id];

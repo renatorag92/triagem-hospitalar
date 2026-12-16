@@ -2,8 +2,6 @@
 #define PILHA_ACOES
 #include "Acao.hpp"
 
-using namespace std;
-
 class PilhaAcoes {
 private:
     struct NoAcao {
@@ -24,6 +22,8 @@ public:
     Acao desempilhar();
     Acao consultarTopo() const;
     void limpar();
+
+    ~PilhaAcoes();
 };
 
 #endif

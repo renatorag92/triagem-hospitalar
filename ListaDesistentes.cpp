@@ -67,19 +67,6 @@ vector<Paciente> ListaDesistentes::listarTodos() const {
     return resultado;
 }
 
-ListaDesistentes::~ListaDesistentes() {
-    NoPaciente* atual = this->inicio;
-
-    while (atual != nullptr) {
-        NoPaciente* proximo = atual->proximo;
-        delete atual;
-        atual = proximo;
-    }
-    this->inicio = nullptr;
-    this->fim = nullptr;
-    this->quantidade = 0;
-}
-
 void ListaDesistentes::limpar() {
     NoPaciente* atual = this->inicio;
 
